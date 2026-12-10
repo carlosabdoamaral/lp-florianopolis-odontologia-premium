@@ -11,3 +11,6 @@ Pesquisa da clínica, extração de logo, cores e fotos do site institucional, p
 - Rastreamento de cliques (`dataLayer`) verificado no navegador.
 - Validação: `astro check` sem erros; build ok; layout conferido em 375×667, 390×844, 768×1024, 1024×768 e 1440×900; nos celulares os dois CTAs ficam dentro da primeira tela (375×667: botão principal termina em 559 px); console sem erros.
 - Pendente: seções 02–09, rodapé e WhatsApp flutuante (Marco C).
+- Repositório público criado: https://github.com/carlosabdoamaral/lp-florianopolis-odontologia-premium (branch `main`).
+- GitHub Pages por Actions. O primeiro deploy falhou porque o ambiente `github-pages` só aceitava a branch `master`; a regra foi ajustada para `main` e o deploy passou.
+- Publicado e conferido em https://carlosabdoamaral.github.io/lp-florianopolis-odontologia-premium/ (celular 390×844 e desktop 1440×900): imagens e fontes carregando, `noindex` presente, JSON-LD presente, console sem erros.
