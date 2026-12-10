@@ -1,0 +1,60 @@
+---
+import { Picture } from 'astro:assets';
+import type { Foto } from '../content/images';
+
+interface Props {
+  foto: Foto;
+  sizes: string;
+  priority?: boolean;
+  tone?: 'dark' | 'light';
+  caption?: boolean;
+  class?: string;
+  reveal?: boolean;
+}
+const { foto, sizes, priority = false, tone = 'light', caption = true, class: cls, reveal = false } = Astro.props;
+const larguras = [480, 640, 800, 1024, 1280, 1600].filter((w) => w <= foto.src.width);
+if (!larguras.includes(foto.src.width)) larguras.push(foto.src.width);
+const origem = foto.origem === 'acervo' ? `Acervo da clínica${foto.ano ? `, ${foto.ano}` : ''}` : 'Imagem ilustrativa';
+---
+<figure class:list={['photo', `photo--${tone}`, cls]}>
+  <div class="photo__frame" data-reveal={reveal ? 'mask' : undefined}>
+    <Picture
+      src={foto.src}
+      alt={foto.alt}
+      formats={['avif', 'webp']}
+      widths={larguras}
+      sizes={sizes}
+      quality={78}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding={priority ? 'sync' : 'async'}
+      fetchpriority={priority ? 'high' : 'auto'}
+    />
+  </div>
+  {caption && (
+    <figcaption class="photo__caption">
+      <span>{foto.legenda}</span>
+      <span class="photo__origem">{origem}</span>
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .photo { display: grid; gap: 0.75rem; }
+  .photo__frame { overflow: hidden; height: 100%; }
+  .photo__frame :global(picture) { display: block; height: 100%; }
+  .photo__frame :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .photo__caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.6rem;
+    border-top: var(--line) solid currentColor;
+    font-size: var(--fs-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .photo--light .photo__caption { color: var(--stone-600); border-color: rgb(95 90 82 / 0.35); }
+  .photo--dark .photo__caption { color: var(--mist-300); border-color: rgb(184 192 207 / 0.3); }
+  .photo__origem { font-weight: 500; letter-spacing: 0.08em; text-transform: none; }
+</style>

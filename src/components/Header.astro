@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo/logo-horizontal.png';
+import Icon from './Icon.astro';
+import { clinica, nav, hero } from '../content/site';
+import { whatsapp, tel } from '../lib/links';
+---
+<header class="header" data-header>
+  <div class="header__inner container">
+    <a href="#topo" class="header__logo" aria-label={`${clinica.nome}, voltar ao início`}>
+      <Image src={logo} alt="" width={168} height={52} loading="eager" decoding="async" widths={[168, 336, 421]} sizes="168px" />
+    </a>
+
+    <nav class="header__nav" aria-label="Principal">
+      <ul role="list">
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a class="header__tel" href={tel} data-track="phone_click" data-location="header">
+        <Icon name="phone" size={16} /> {clinica.telefone.exibicao}
+      </a>
+      <a class="header__cta" href={whatsapp('geral')} data-track="schedule_click_section" data-location="header" data-channel="whatsapp">
+        {hero.ctaPrimario}
+      </a>
+      <button class="header__toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu" data-menu-toggle>
+        <span class="header__bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: var(--header-h);
+    color: var(--ivory-100);
+    background: var(--navy-950);
+    border-bottom: var(--line) solid var(--navy-700);
+    transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out),
+      height var(--dur-fast) var(--ease-out);
+  }
+  @media (min-width: 900px) {
+    .header { background: transparent; border-color: transparent; }
+    .header:global(.is-solid) { background: var(--navy-950); border-color: var(--navy-700); --header-h: 4rem; }
+  }
+  .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 100%; }
+  .header__logo { display: block; flex: none; }
+  .header__logo :global(img) { width: 8.5rem; height: auto; }
+  @media (min-width: 1200px) { .header__logo :global(img) { width: 10.5rem; } }
+
+  .header__nav { display: none; }
+  .header__nav ul { display: flex; gap: clamp(1.25rem, 2vw, 2.25rem); }
+  .header__nav a {
+    position: relative;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding-block: 0.5rem;
+  }
+  .header__nav a::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0.2rem;
+    height: var(--line);
+    background: var(--gold-500);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .header__nav a:hover::after { transform: scaleX(1); }
+
+  .header__toggle { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -0.5rem; }
+  .header__actions { display: flex; align-items: center; gap: 1rem; }
+  .header__tel { display: none; align-items: center; gap: 0.4rem; font-size: 0.9375rem; text-decoration: none; color: var(--mist-300); font-variant-numeric: tabular-nums; }
+  .header__tel:hover { color: var(--gold-300); }
+  .header__cta { display: none; }
+
+  @media (min-width: 900px) {
+    .header__nav { display: block; }
+    .header__cta {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: var(--radius-btn);
+      background: var(--gold-500);
+      color: var(--navy-900);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color var(--dur-fast) var(--ease-out);
+    }
+    .header__cta:hover { background: var(--gold-300); }
+    .header__toggle { display: none; }
+  }
+  @media (min-width: 1200px) { .header__tel { display: inline-flex; } }
+
+  .header__bars { display: grid; gap: 7px; width: 1.5rem; }
+  .header__bars span { height: 1.5px; background: currentColor; transition: transform var(--dur-fast) var(--ease-out); }
+  .header__toggle[aria-expanded='true'] .header__bars span:first-child { transform: translateY(4.25px) rotate(45deg); }
+  .header__toggle[aria-expanded='true'] .header__bars span:last-child { transform: translateY(-4.25px) rotate(-45deg); }
+</style>
+
+<script>
+  import '../scripts/header';
+  import '../scripts/menu';
+</script>

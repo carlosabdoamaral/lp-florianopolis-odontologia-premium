@@ -1,0 +1,124 @@
+---
+import Button from '../Button.astro';
+import Photo from '../Photo.astro';
+import { hero } from '../../content/site';
+import { fotos } from '../../content/images';
+import { whatsapp, tel } from '../../lib/links';
+---
+<section id="topo" class="hero surface-dark" aria-labelledby="hero-title">
+  <div class="hero__media">
+    <Photo foto={fotos.hero} sizes="(min-width: 900px) 50vw, 100vw" priority tone="dark" caption={false} />
+    <p class="hero__caption" aria-hidden="true"><span>{fotos.hero.legenda}</span> · Acervo da clínica, {fotos.hero.ano}</p>
+  </div>
+
+  <div class="hero__body container">
+    <div class="hero__text">
+      <h1 id="hero-title" class="hero__title">
+        {hero.titulo.antes}<em>{hero.titulo.destaque}</em>{hero.titulo.depois}
+      </h1>
+      <p class="hero__lead lead">{hero.apoio}</p>
+      <div class="hero__ctas">
+        <Button href={whatsapp('geral')} icon="whatsapp" track="schedule_click_hero" location="hero" channel="whatsapp">
+          {hero.ctaPrimario}
+        </Button>
+        <Button href={tel} variant="secondary" icon="phone" track="phone_click" location="hero">
+          {hero.ctaSecundario}
+        </Button>
+      </div>
+    </div>
+
+    <ul class="hero__facts" role="list">
+      {hero.destaques.map((d) => (
+        <li><span class="hero__fact-label">{d.rotulo}</span><span class="hero__fact-value">{d.valor}</span></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    padding-top: var(--header-h);
+    overflow: hidden;
+  }
+
+  /* Celular: foto em faixa abaixo do header, texto sobre navy. */
+  .hero__media { position: relative; height: clamp(11rem, 30svh, 20rem); }
+  .hero__media :global(.photo),
+  .hero__media :global(.photo__frame) { height: 100%; }
+  .hero__media :global(img) { object-position: 30% 60%; animation: hero-zoom 1.2s var(--ease-out) both; }
+  .hero__caption {
+    position: absolute; right: var(--gutter); bottom: 0.6rem;
+    padding: 0.25rem 0.5rem;
+    background: rgb(15 26 46 / 0.85);
+    color: var(--mist-300);
+    font-size: 0.6875rem; letter-spacing: 0.08em;
+  }
+  .hero__caption span { text-transform: uppercase; font-weight: 600; letter-spacing: 0.14em; }
+
+  .hero__body { display: grid; gap: 2.5rem; padding-block: 1.75rem 3rem; }
+  .hero__title {
+    font-size: var(--fs-display);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    max-width: 12ch;
+    animation: hero-rise 0.9s var(--ease-out) both;
+  }
+  .hero__title em { color: var(--gold-300); }
+  .hero__lead { margin-top: 1rem; max-width: 34rem; color: var(--mist-300); animation: hero-rise 0.9s var(--ease-out) 0.12s both; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; animation: hero-rise 0.9s var(--ease-out) 0.24s both; }
+  .hero__ctas :global(.btn) { flex: 1 1 15rem; }
+
+  .hero__facts {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 0;
+    border-top: var(--line) solid var(--navy-700);
+    padding-top: 1.25rem;
+    animation: hero-rise 0.9s var(--ease-out) 0.36s both;
+  }
+  .hero__facts li { display: grid; gap: 0.25rem; padding-inline: 1rem; border-left: var(--line) solid var(--navy-700); }
+  .hero__facts li:first-child { padding-left: 0; border-left: 0; }
+  .hero__fact-label { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-500); }
+  .hero__fact-value { font-family: var(--font-serif); font-size: clamp(1.0625rem, 0.9rem + 0.8vw, 1.75rem); line-height: 1.15; }
+
+  @media (max-height: 700px) and (max-width: 899px) {
+    .hero__media { height: clamp(9rem, 24svh, 12rem); }
+    .hero__body { padding-top: 1.25rem; }
+    .hero__ctas { margin-top: 1.25rem; }
+  }
+
+  /* Desktop: texto à esquerda sobre navy, foto sangrando à direita. */
+  @media (min-width: 900px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      min-height: min(100svh, 60rem);
+      padding-top: 0;
+    }
+    .hero__media { grid-column: 2; grid-row: 1; height: auto; }
+    .hero__media :global(.photo) { position: absolute; inset: var(--header-h) 0 0 0; height: auto; }
+    .hero__media :global(img) { object-position: 32% 50%; }
+    .hero__caption { bottom: 1.25rem; right: 1.25rem; }
+    .hero__body {
+      grid-column: 1; grid-row: 1;
+      max-width: calc(var(--container) / 2);
+      margin-left: auto;
+      margin-right: 0;
+      align-content: space-between;
+      padding-top: calc(var(--header-h) + clamp(3rem, 8vh, 7rem));
+      padding-bottom: 2.5rem;
+      padding-right: clamp(2rem, 4vw, 4.5rem);
+    }
+    .hero__title { max-width: 11ch; }
+    .hero__lead { margin-top: 1.75rem; }
+    .hero__ctas { margin-top: 2.25rem; }
+    .hero__ctas :global(.btn) { flex: 0 0 auto; }
+    .hero__facts { padding-top: 1.5rem; }
+    .hero__facts li { padding-inline: 1.5rem; }
+  }
+
+  @keyframes hero-zoom { from { transform: scale(1.06); } to { transform: none; } }
+  @keyframes hero-rise { from { transform: translateY(14px); } to { transform: none; } }
+</style>

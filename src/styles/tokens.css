@@ -1,0 +1,66 @@
+/* Design tokens — ver docs/02-identidade-visual.md (contrastes verificados). */
+
+@font-face {
+  font-family: 'Newsreader';
+  src: url('../assets/fonts/newsreader-normal.woff2') format('woff2');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('../assets/fonts/newsreader-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('../assets/fonts/manrope.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Cor */
+  --navy-950: #0f1a2e;
+  --navy-900: #16233f;
+  --navy-700: #2a3d63;
+  --gold-500: #c2a066;
+  --gold-300: #dcc79b;
+  --gold-700: #7d5f28;
+  --ivory-50: #fbf9f5;
+  --ivory-100: #f7f3ec;
+  --sand-200: #e9e1d3;
+  --stone-600: #5f5a52;
+  --ink-900: #1b2233;
+  --mist-300: #b8c0cf;
+
+  /* Tipografia */
+  --font-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-display: clamp(2.5rem, 1.6rem + 3.9vw, 4.75rem);
+  --fs-h2: clamp(2rem, 1.45rem + 2.4vw, 3.375rem);
+  --fs-h3: clamp(1.3125rem, 1.2rem + 0.5vw, 1.625rem);
+  --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.3125rem);
+  --fs-body: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
+  --fs-eyebrow: 0.78rem;
+  --fs-small: 0.875rem;
+
+  /* Espaço (base 4) */
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-6: 1.5rem;
+  --s-8: 2rem; --s-12: 3rem; --s-16: 4rem; --s-24: 6rem; --s-32: 8rem; --s-40: 10rem;
+  --section-y: clamp(6rem, 4rem + 6vw, 10rem);
+  --gutter: clamp(1.25rem, 0.9rem + 1.6vw, 2rem);
+  --container: 80rem;
+
+  /* Forma e movimento */
+  --radius-btn: 2px;
+  --line: 1px;
+  --header-h: 4.5rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 250ms;
+  --dur: 600ms;
+  --dur-slow: 900ms;
+}

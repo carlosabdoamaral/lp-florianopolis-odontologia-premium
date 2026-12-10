@@ -1,0 +1,8 @@
+{
+  "name": "Florianópolis Odontologia Premium",
+  "short_name": "Floripa Odonto",
+  "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }],
+  "theme_color": "#0F1A2E",
+  "background_color": "#0F1A2E",
+  "display": "browser"
+}
