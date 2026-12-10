@@ -1,0 +1,56 @@
+---
+import SectionHead from '../SectionHead.astro';
+import Photo from '../Photo.astro';
+import Button from '../Button.astro';
+import { implantes } from '../../content/site';
+import { fotos } from '../../content/images';
+import { whatsapp } from '../../lib/links';
+---
+<section id="implantes" class="implantes surface-light" aria-labelledby="implantes-title">
+  <div class="container implantes__grid">
+    <div class="implantes__text">
+      <SectionHead id="implantes-title" numero={implantes.numero} rotulo={implantes.rotulo} titulo={implantes.titulo} />
+      <p class="lead implantes__lead" data-reveal style="--i:2">{implantes.texto}</p>
+      <ol class="topicos" role="list">
+        {implantes.topicos.map((t, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <span class="topicos__num">0{i + 1}</span>
+            <div>
+              <h3>{t.titulo}</h3>
+              <p>{t.texto}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div data-reveal>
+        <Button href={whatsapp('implantes')} tone="light" icon="whatsapp" track="schedule_click_section" location="implantes" channel="whatsapp">
+          {implantes.cta}
+        </Button>
+      </div>
+    </div>
+    <Photo foto={fotos.implantes} sizes="(min-width: 900px) 42vw, 100vw" class="implantes__photo" reveal />
+  </div>
+</section>
+
+<style>
+  .implantes { padding-block: var(--section-y); }
+  .implantes__grid { display: grid; gap: 3rem; }
+  .implantes__lead { margin-top: 1.75rem; max-width: 36rem; color: var(--stone-600); }
+  .topicos { margin-block: 2.5rem; border-top: var(--line) solid rgb(27 34 51 / 0.14); }
+  .topicos li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 0.5rem;
+    padding-block: 1.25rem;
+    border-bottom: var(--line) solid rgb(27 34 51 / 0.14);
+  }
+  .topicos__num { font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: 0.16em; color: var(--gold-700); padding-top: 0.35rem; }
+  .topicos h3 { font-size: 1.25rem; }
+  .topicos p { margin-top: 0.35rem; color: var(--stone-600); }
+  .implantes__photo :global(.photo__frame) { aspect-ratio: 4 / 5; }
+
+  @media (min-width: 900px) {
+    .implantes__grid { grid-template-columns: 6fr 5fr; gap: clamp(3rem, 7vw, 8rem); align-items: start; }
+    .implantes__photo { position: sticky; top: calc(var(--header-h) + 2rem); margin-top: 0.5rem; }
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo/logo-horizontal.png';
+import Icon from './Icon.astro';
+import { clinica, rodape, nav } from '../content/site';
+import { whatsapp, tel, rotaMaps } from '../lib/links';
+const e = clinica.endereco;
+const ano = new Date().getFullYear();
+---
+<footer class="footer surface-dark">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <Image src={logo} alt={clinica.nome} width={200} height={61} widths={[200, 400]} sizes="200px" loading="lazy" />
+        <p>Clínica odontológica em Santa Mônica, Florianópolis, desde 2002.</p>
+      </div>
+      <div class="footer__col">
+        <h2>Endereço</h2>
+        <address>{e.rua}<br />{e.bairro} — {e.cidade}/{e.uf}<br />CEP {e.cep}</address>
+        <a href={rotaMaps} target="_blank" rel="noopener" data-track="map_open" data-location="footer" data-action="route">Como chegar<span class="sr-only"> (abre em nova aba)</span></a>
+      </div>
+      <div class="footer__col">
+        <h2>Contato</h2>
+        <a href={tel} data-track="phone_click" data-location="footer"><Icon name="phone" size={15} /> {clinica.telefone.exibicao}</a>
+        <a href={whatsapp('geral')} data-track="schedule_click_section" data-location="footer" data-channel="whatsapp"><Icon name="whatsapp" size={15} /> WhatsApp {clinica.whatsapp.exibicao}</a>
+        <a href={clinica.instagram.url} target="_blank" rel="noopener"><Icon name="instagram" size={15} /> {clinica.instagram.usuario}<span class="sr-only"> (abre em nova aba)</span></a>
+      </div>
+      <div class="footer__col">
+        <h2>Horário</h2>
+        <p>{clinica.horario.dias}<br />{clinica.horario.texto}</p>
+        <nav aria-label="Rodapé"><ul role="list">{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul></nav>
+      </div>
+    </div>
+
+    <div class="footer__legal">
+      <p><strong>Responsável técnico:</strong> {clinica.responsavelTecnico.nome}, {clinica.responsavelTecnico.titulo.toLowerCase()}, {clinica.responsavelTecnico.cro}.
+        {clinica.inscricaoClinicaCRO ? ` Inscrição da clínica: ${clinica.inscricaoClinicaCRO}.` : ' Inscrição da clínica no CRO-SC: a informar.'}</p>
+      {rodape.avisos.map((a) => <p>{a}</p>)}
+      <p class="footer__demo">{rodape.avisoDemo}</p>
+      <p>© {ano} {clinica.nome}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-block: 5rem calc(6rem + env(safe-area-inset-bottom)); border-top: var(--line) solid var(--navy-700); }
+  .footer__top { display: grid; gap: 2.5rem; }
+  .footer__brand :global(img) { width: 12.5rem; height: auto; }
+  .footer__brand p { margin-top: 1.25rem; color: var(--mist-300); max-width: 18rem; }
+  .footer__col { display: grid; gap: 0.6rem; align-content: start; color: var(--mist-300); }
+  .footer__col h2 { font-family: var(--font-sans); font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-500); margin-bottom: 0.4rem; }
+  .footer__col address { font-style: normal; }
+  .footer__col a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; color: var(--ivory-100); text-decoration: none; width: fit-content; }
+  .footer__col a:hover { color: var(--gold-300); }
+  .footer__col nav ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 0.75rem; }
+  .footer__legal { display: grid; gap: 0.6rem; margin-top: 3.5rem; padding-top: 2rem; border-top: var(--line) solid var(--navy-700); font-size: var(--fs-small); color: var(--mist-300); }
+  .footer__legal strong { color: var(--ivory-100); font-weight: 600; }
+  .footer__demo { color: var(--gold-300); }
+  @media (min-width: 900px) { .footer__top { grid-template-columns: 4fr 3fr 3fr 3fr; gap: 3rem; } }
+</style>

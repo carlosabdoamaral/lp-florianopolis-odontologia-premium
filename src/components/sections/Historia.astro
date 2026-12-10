@@ -1,0 +1,57 @@
+---
+import SectionHead from '../SectionHead.astro';
+import Photo from '../Photo.astro';
+import { historia } from '../../content/site';
+import { fotos } from '../../content/images';
+---
+<section class="hist surface-light" aria-labelledby="historia-title">
+  <div class="container">
+    <div class="hist__grid">
+      <div>
+        <SectionHead id="historia-title" numero={historia.numero} rotulo={historia.rotulo} titulo={historia.titulo} />
+        <div class="hist__texto">
+          {historia.paragrafos.map((p, i) => <p data-reveal style={`--i:${i}`}>{p}</p>)}
+        </div>
+      </div>
+      <Photo foto={fotos.lustre} sizes="(min-width: 900px) 34vw, 100vw" class="hist__photo" reveal />
+    </div>
+
+    <ol class="linha" role="list" data-reveal>
+      {historia.marcos.map((m, i) => (
+        <li style={`--i:${i}`}>
+          <span class="linha__ponto" aria-hidden="true"></span>
+          <span class="linha__ano">{m.ano}</span>
+          <p>{m.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .hist { padding-block: var(--section-y); }
+  .hist__grid { display: grid; gap: 3rem; }
+  .hist__texto { display: grid; gap: 1.25rem; margin-top: 2rem; max-width: 38rem; color: var(--stone-600); }
+  .hist__photo :global(.photo__frame) { aspect-ratio: 3 / 4; }
+
+  .linha { position: relative; display: grid; gap: 2.25rem; margin-top: clamp(3.5rem, 7vw, 6rem); padding-left: 1.75rem; }
+  .linha::before {
+    content: ''; position: absolute; left: 0.3rem; top: 0.5rem; bottom: 0.5rem; width: var(--line);
+    background: var(--gold-500); transform-origin: top; transition: transform 1.2s var(--ease-out);
+  }
+  :global(.js) .linha[data-reveal] { opacity: 1; transform: none; }
+  :global(.js) .linha[data-reveal]::before { transform: scaleY(0); }
+  :global(.js) .linha[data-reveal].is-visible::before { transform: none; }
+  .linha li { position: relative; display: grid; gap: 0.4rem; }
+  .linha__ponto { position: absolute; left: -1.75rem; top: 0.55rem; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--ivory-50); border: var(--line) solid var(--gold-700); }
+  .linha__ano { font-family: var(--font-serif); font-size: clamp(2.25rem, 1.6rem + 2.5vw, 3.5rem); line-height: 1; color: var(--navy-900); }
+  .linha p { color: var(--stone-600); max-width: 22rem; }
+
+  @media (min-width: 900px) {
+    .hist__grid { grid-template-columns: 7fr 4fr; gap: clamp(3rem, 7vw, 8rem); align-items: end; }
+    .linha { grid-template-columns: repeat(3, 1fr); gap: 2rem; padding-left: 0; padding-top: 2.25rem; }
+    .linha::before { left: 0; right: 0; top: 0.3rem; bottom: auto; width: auto; height: var(--line); transform-origin: left; }
+    :global(.js) .linha[data-reveal]::before { transform: scaleX(0); }
+    .linha__ponto { left: 0; top: -2.25rem; }
+  }
+</style>

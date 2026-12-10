@@ -10,13 +10,14 @@ interface Props {
   caption?: boolean;
   class?: string;
   reveal?: boolean;
+  [attr: `data-${string}`]: unknown;
 }
-const { foto, sizes, priority = false, tone = 'light', caption = true, class: cls, reveal = false } = Astro.props;
+const { foto, sizes, priority = false, tone = 'light', caption = true, class: cls, reveal = false, ...rest } = Astro.props;
 const larguras = [480, 640, 800, 1024, 1280, 1600].filter((w) => w <= foto.src.width);
 if (!larguras.includes(foto.src.width)) larguras.push(foto.src.width);
 const origem = foto.origem === 'acervo' ? `Acervo da clínica${foto.ano ? `, ${foto.ano}` : ''}` : 'Imagem ilustrativa';
 ---
-<figure class:list={['photo', `photo--${tone}`, cls]}>
+<figure class:list={['photo', `photo--${tone}`, cls]} {...rest}>
   <div class="photo__frame" data-reveal={reveal ? 'mask' : undefined}>
     <Picture
       src={foto.src}

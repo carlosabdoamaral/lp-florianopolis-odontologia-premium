@@ -14,3 +14,12 @@ Pesquisa da clínica, extração de logo, cores e fotos do site institucional, p
 - Repositório público criado: https://github.com/carlosabdoamaral/lp-florianopolis-odontologia-premium (branch `main`).
 - GitHub Pages por Actions. O primeiro deploy falhou porque o ambiente `github-pages` só aceitava a branch `master`; a regra foi ajustada para `main` e o deploy passou.
 - Publicado e conferido em https://carlosabdoamaral.github.io/lp-florianopolis-odontologia-premium/ (celular 390×844 e desktop 1440×900): imagens e fontes carregando, `noindex` presente, JSON-LD presente, console sem erros.
+
+## Marco C a F — seções, rodapé, documentação e deploy
+
+- O usuário pediu para seguir até o final sem novas aprovações intermediárias.
+- Criados `SectionHead`, as seções Implantes, Invisalign, Estrutura, Especialidades, História, Localização, FAQ e CTA final, além de `Footer` e `WhatsAppFloat`.
+- Mapa do Google carregado só após clique (privacidade e performance).
+- FAQ com `details`/`summary` nativos e animação por `::details-content`.
+- Correção: `Photo` e `SectionHead` passaram a repassar os atributos de escopo do Astro, sem isso as classes de posicionamento do pai não eram aplicadas.
+- Documentos 09 (deploy) e 10 (entrega final) criados.

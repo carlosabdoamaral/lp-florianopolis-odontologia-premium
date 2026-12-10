@@ -1,0 +1,16 @@
+---
+/** Numeração de seção (estilo prancha) + título. */
+interface Props { numero?: string; rotulo: string; titulo: string; id: string; tone?: 'dark' | 'light'; class?: string; [attr: `data-${string}`]: unknown }
+const { numero, rotulo, titulo, id, tone = 'light', class: cls, ...rest } = Astro.props;
+---
+<header class:list={['head', `head--${tone}`, cls]} {...rest}>
+  <p class="eyebrow head__eyebrow" data-reveal>{numero && <span>{numero} —</span>} {rotulo}</p>
+  <h2 id={id} class="head__title" data-reveal style="--i:1">{titulo}</h2>
+</header>
+
+<style>
+  .head { display: grid; gap: 1.25rem; }
+  .head--light .head__eyebrow { color: var(--gold-700); }
+  .head--dark .head__eyebrow { color: var(--gold-500); }
+  .head__title { max-width: 16ch; }
+</style>

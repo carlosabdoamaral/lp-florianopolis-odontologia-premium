@@ -1,0 +1,33 @@
+---
+import Button from '../Button.astro';
+import Photo from '../Photo.astro';
+import { ctaFinal, clinica } from '../../content/site';
+import { fotos } from '../../content/images';
+import { whatsapp, tel } from '../../lib/links';
+---
+<section class="cta surface-dark" aria-labelledby="cta-title" data-cta-final>
+  <div class="container cta__grid">
+    <div class="cta__text">
+      <span class="cta__rule" aria-hidden="true"></span>
+      <h2 id="cta-title" data-reveal>{ctaFinal.titulo}</h2>
+      <p class="lead" data-reveal style="--i:1">{ctaFinal.texto}</p>
+      <div class="cta__ctas" data-reveal style="--i:2">
+        <Button href={whatsapp('geral')} icon="whatsapp" track="schedule_click_section" location="cta_final" channel="whatsapp">{ctaFinal.cta}</Button>
+        <a class="cta__tel" href={tel} data-track="phone_click" data-location="cta_final">ou ligue {clinica.telefone.exibicao}</a>
+      </div>
+    </div>
+    <Photo foto={fotos.hero} sizes="(min-width: 900px) 34vw, 100vw" tone="dark" class="cta__photo" reveal />
+  </div>
+</section>
+
+<style>
+  .cta { padding-block: var(--section-y); }
+  .cta__grid { display: grid; gap: 3rem; }
+  .cta__rule { display: block; width: 4rem; height: var(--line); background: var(--gold-500); margin-bottom: 2rem; }
+  .cta h2 { font-size: clamp(2.25rem, 1.5rem + 3.4vw, 4.5rem); max-width: 14ch; }
+  .cta .lead { margin-top: 1.5rem; color: var(--mist-300); max-width: 32rem; }
+  .cta__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2.5rem; }
+  .cta__tel { color: var(--gold-300); text-underline-offset: 4px; font-variant-numeric: tabular-nums; min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .cta__photo :global(.photo__frame) { aspect-ratio: 4 / 5; }
+  @media (min-width: 900px) { .cta__grid { grid-template-columns: 7fr 4fr; gap: clamp(3rem, 7vw, 8rem); align-items: center; } }
+</style>

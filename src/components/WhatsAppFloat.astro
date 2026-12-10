@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+import { whatsapp } from '../lib/links';
+---
+<a class="wa" href={whatsapp('geral')} data-whatsapp-float data-track="whatsapp_float_click" data-location="float" data-channel="whatsapp" aria-label="Agendar avaliação pelo WhatsApp" data-visible="false">
+  <Icon name="whatsapp" size={26} />
+</a>
+
+<script>
+  const botao = document.querySelector<HTMLElement>('[data-whatsapp-float]');
+  const hero = document.querySelector('#topo');
+  const final = document.querySelector('[data-cta-final]');
+  const footer = document.querySelector('footer');
+  if (botao && hero) {
+    const visiveis = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target);
+      const mostrar = !visiveis.has(hero) && !(final && visiveis.has(final)) && !(footer && visiveis.has(footer));
+      botao.dataset['visible'] = String(mostrar);
+      botao.tabIndex = mostrar ? 0 : -1;
+    }, { threshold: 0 });
+    [hero, final, footer].forEach((el) => el && io.observe(el));
+  }
+</script>
+
+<style>
+  .wa {
+    position: fixed;
+    right: calc(1rem + env(safe-area-inset-right));
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    z-index: 40;
+    display: grid; place-items: center;
+    width: 3.5rem; height: 3.5rem;
+    border-radius: 50%;
+    background: var(--navy-900);
+    color: var(--gold-300);
+    border: var(--line) solid var(--navy-700);
+    box-shadow: 0 10px 30px -8px rgb(15 26 46 / 0.55);
+    transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  }
+  .wa:hover { background: var(--navy-700); }
+  .wa[data-visible='false'] { opacity: 0; transform: translateY(1rem) scale(0.9); pointer-events: none; }
+  @media (min-width: 900px) { .wa { right: 2rem; bottom: 2rem; width: 3.75rem; height: 3.75rem; } }
+</style>

@@ -1,0 +1,82 @@
+---
+import SectionHead from '../SectionHead.astro';
+import Photo from '../Photo.astro';
+import { estrutura, clinica } from '../../content/site';
+import { fotos } from '../../content/images';
+const d = estrutura.diferenciais;
+---
+<section id="estrutura" class="estrutura surface-ivory" aria-labelledby="estrutura-title">
+  <div class="container">
+    <div class="estrutura__intro">
+      <SectionHead id="estrutura-title" numero={estrutura.numero} rotulo={estrutura.rotulo} titulo={estrutura.titulo} />
+      <p class="estrutura__addr" data-reveal style="--i:2">{clinica.endereco.rua} · {clinica.endereco.bairro}</p>
+    </div>
+
+    <div class="mosaico">
+      <Photo foto={fotos.salaEspera} sizes="(min-width: 900px) 56vw, 100vw" class="m-a" reveal />
+      <div class="m-b cota" data-reveal>
+        <span class="cota__valor">180<small>m²+</small></span>
+        <span class="cota__linha" aria-hidden="true"></span>
+        <h3>{d[1].titulo}</h3>
+        <p>{d[1].texto}</p>
+      </div>
+      <Photo foto={fotos.centroCirurgico} sizes="(min-width: 900px) 36vw, 100vw" class="m-c" reveal />
+      <div class="m-d cota" data-reveal>
+        <span class="cota__marca" aria-hidden="true">01</span>
+        <h3>{d[0].titulo}</h3>
+        <p>{d[0].texto}</p>
+      </div>
+      <Photo foto={fotos.fachada} sizes="(min-width: 900px) 42vw, 100vw" class="m-e" reveal />
+      <Photo foto={fotos.consultorio} sizes="(min-width: 900px) 30vw, 100vw" class="m-f" reveal />
+    </div>
+
+    <ul class="diferenciais" role="list">
+      {[d[2], d[3], d[4]].map((item, i) => (
+        <li data-reveal style={`--i:${i}`}>
+          <span class="diferenciais__num">0{i + 2}</span>
+          <h3>{item.titulo}</h3>
+          <p>{item.texto}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .estrutura { padding-block: var(--section-y); }
+  .estrutura__intro { display: grid; gap: 1.5rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
+  .estrutura__intro :global(.head__title) { max-width: 14ch; }
+  .estrutura__addr { font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone-600); }
+
+  .mosaico { display: grid; gap: 2.5rem; }
+  .mosaico :global(.photo__frame) { aspect-ratio: 4 / 3; }
+  .m-c :global(.photo__frame) { aspect-ratio: 4 / 5; }
+
+  .cota { display: grid; gap: 0.75rem; align-content: center; }
+  .cota__valor { font-family: var(--font-serif); font-size: clamp(4rem, 3rem + 5vw, 8rem); line-height: 0.9; letter-spacing: -0.03em; color: var(--navy-900); }
+  .cota__valor small { font-size: 0.32em; margin-left: 0.3rem; letter-spacing: 0; color: var(--gold-700); }
+  .cota__linha { display: block; height: var(--line); background: var(--gold-500); width: 6rem; }
+  .cota__marca { font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: 0.16em; color: var(--gold-700); }
+  .cota h3 { font-size: var(--fs-h3); }
+  .cota p { color: var(--stone-600); max-width: 28rem; }
+
+  .diferenciais { display: grid; gap: 0; margin-top: clamp(3rem, 6vw, 5rem); border-top: var(--line) solid rgb(27 34 51 / 0.14); }
+  .diferenciais li { padding-block: 1.75rem; border-bottom: var(--line) solid rgb(27 34 51 / 0.14); }
+  .diferenciais__num { font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: 0.16em; color: var(--gold-700); }
+  .diferenciais h3 { margin-top: 0.75rem; font-size: var(--fs-h3); }
+  .diferenciais p { margin-top: 0.4rem; color: var(--stone-600); }
+
+  @media (min-width: 900px) {
+    .estrutura__intro { grid-template-columns: 1fr auto; align-items: end; }
+    .mosaico { grid-template-columns: repeat(12, 1fr); gap: clamp(1.5rem, 2.5vw, 2.5rem); align-items: center; }
+    .m-a { grid-column: 1 / 8; }
+    .m-b { grid-column: 9 / 13; }
+    .m-c { grid-column: 1 / 5; grid-row: 2; }
+    .m-d { grid-column: 6 / 10; grid-row: 2; }
+    .m-e { grid-column: 3 / 9; grid-row: 3; }
+    .m-f { grid-column: 9 / 13; grid-row: 3; align-self: end; }
+    .m-f :global(.photo__frame) { aspect-ratio: 3 / 4; }
+    .diferenciais { grid-template-columns: repeat(3, 1fr); border-top: 0; }
+    .diferenciais li { padding: 2rem 2rem 0 0; border-bottom: 0; border-top: var(--line) solid rgb(27 34 51 / 0.14); margin-right: 2rem; }
+  }
+</style>

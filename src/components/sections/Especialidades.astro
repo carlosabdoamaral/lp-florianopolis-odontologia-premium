@@ -1,0 +1,51 @@
+---
+import SectionHead from '../SectionHead.astro';
+import Photo from '../Photo.astro';
+import { especialidades, clinica } from '../../content/site';
+import { fotos } from '../../content/images';
+---
+<section id="clinica" class="esp surface-sand" aria-labelledby="clinica-title">
+  <div class="container esp__grid">
+    <div class="esp__rt">
+      <Photo foto={fotos.rt} sizes="(min-width: 900px) 26vw, 70vw" caption={false} class="esp__photo" reveal />
+      <div class="esp__rt-text" data-reveal>
+        <p class="esp__rt-nome">{clinica.responsavelTecnico.nome}</p>
+        <p class="esp__rt-papel">{especialidades.rt.papel}</p>
+        <p class="esp__rt-cro">{clinica.responsavelTecnico.titulo} · {clinica.responsavelTecnico.cro}</p>
+      </div>
+    </div>
+    <div class="esp__main">
+      <SectionHead id="clinica-title" numero={especialidades.numero} rotulo={especialidades.rotulo} titulo={especialidades.titulo} />
+      <p class="lead esp__lead" data-reveal style="--i:2">{especialidades.texto}</p>
+      <ul class="esp__lista" role="list">
+        {especialidades.lista.map((e, i) => <li data-reveal style={`--i:${i % 6}`}>{e}</li>)}
+      </ul>
+      <p class="esp__nota" data-reveal>{especialidades.notaProfissionais}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esp { padding-block: var(--section-y); }
+  .esp__grid { display: grid; gap: 3.5rem; }
+  .esp__rt { display: grid; gap: 1.25rem; max-width: 22rem; }
+  .esp__photo :global(.photo__frame) { aspect-ratio: 4 / 5; }
+  .esp__rt-nome { font-family: var(--font-serif); font-size: var(--fs-h3); line-height: 1.2; }
+  .esp__rt-papel { margin-top: 0.25rem; color: var(--stone-600); }
+  .esp__rt-cro { margin-top: 0.5rem; font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-700); }
+  .esp__lead { margin-top: 1.75rem; color: var(--stone-600); max-width: 36rem; }
+  .esp__lista { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; margin-top: 2.5rem; border-top: var(--line) solid rgb(27 34 51 / 0.16); }
+  .esp__lista li {
+    padding-block: 0.85rem;
+    border-bottom: var(--line) solid rgb(27 34 51 / 0.16);
+    font-family: var(--font-serif);
+    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+    line-height: 1.25;
+  }
+  .esp__nota { margin-top: 1.5rem; font-size: var(--fs-small); color: var(--stone-600); }
+  @media (min-width: 900px) {
+    .esp__grid { grid-template-columns: 4fr 7fr; gap: clamp(3rem, 7vw, 8rem); align-items: start; }
+    .esp__rt { position: sticky; top: calc(var(--header-h) + 2rem); }
+    .esp__lista { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

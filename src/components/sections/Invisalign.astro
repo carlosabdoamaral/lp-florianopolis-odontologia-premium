@@ -1,0 +1,63 @@
+---
+import SectionHead from '../SectionHead.astro';
+import Photo from '../Photo.astro';
+import Button from '../Button.astro';
+import { invisalign } from '../../content/site';
+import { fotos } from '../../content/images';
+import { whatsapp } from '../../lib/links';
+---
+<section id="invisalign" class="invisalign surface-navy" aria-labelledby="invisalign-title">
+  <div class="container">
+    <div class="invisalign__top">
+      <SectionHead id="invisalign-title" numero={invisalign.numero} rotulo={invisalign.rotulo} titulo={invisalign.titulo} tone="dark" class="invisalign__head" />
+      <p class="lead invisalign__lead" data-reveal style="--i:2">{invisalign.texto}</p>
+    </div>
+    <div class="invisalign__rule" aria-hidden="true" data-reveal></div>
+    <div class="invisalign__grid">
+      <Photo foto={fotos.invisalign} sizes="(min-width: 900px) 38vw, 100vw" tone="dark" class="invisalign__photo" reveal />
+      <div class="invisalign__side">
+        <ol class="pontos" role="list">
+          {invisalign.pontos.map((p, i) => (
+            <li data-reveal style={`--i:${i}`}>
+              <span class="pontos__num">0{i + 1}</span>
+              <h3>{p.titulo}</h3>
+              <p>{p.texto}</p>
+            </li>
+          ))}
+        </ol>
+        <div data-reveal>
+          <Button href={whatsapp('invisalign')} icon="whatsapp" track="schedule_click_section" location="invisalign" channel="whatsapp">
+            {invisalign.cta}
+          </Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .invisalign { padding-block: var(--section-y); }
+  .invisalign__top { display: grid; gap: 1.75rem; }
+  .invisalign__head :global(.head__title) { max-width: 18ch; font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4.25rem); }
+  .invisalign__lead { color: var(--mist-300); max-width: 36rem; }
+  .invisalign__rule {
+    height: var(--line);
+    margin-block: clamp(2.5rem, 5vw, 4.5rem);
+    background: var(--gold-500);
+    transform-origin: left;
+  }
+  :global(.js) .invisalign__rule[data-reveal] { opacity: 1; transform: scaleX(0); transition: transform 900ms var(--ease-out); }
+  :global(.js) .invisalign__rule[data-reveal].is-visible { transform: scaleX(1); }
+  .invisalign__grid { display: grid; gap: 3rem; }
+  .invisalign__photo :global(.photo__frame) { aspect-ratio: 3 / 4; }
+  .pontos { display: grid; gap: 2rem; margin-bottom: 2.5rem; }
+  .pontos__num { display: block; font-family: var(--font-serif); font-size: 2rem; line-height: 1; color: var(--gold-300); margin-bottom: 0.75rem; }
+  .pontos h3 { font-size: 1.25rem; }
+  .pontos p { margin-top: 0.4rem; color: var(--mist-300); }
+
+  @media (min-width: 600px) { .pontos { grid-template-columns: 1fr 1fr; gap: 2.5rem 2rem; } }
+  @media (min-width: 900px) {
+    .invisalign__top { grid-template-columns: 7fr 4fr; align-items: end; gap: 4rem; }
+    .invisalign__grid { grid-template-columns: 5fr 6fr; gap: clamp(3rem, 7vw, 7rem); align-items: center; }
+  }
+</style>
